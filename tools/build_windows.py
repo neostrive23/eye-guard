@@ -21,12 +21,12 @@ def main():
         raise RuntimeError('Could not create the application icon')
     version = work/'version.txt'
     version.write_text('''VSVersionInfo(
-      ffi=FixedFileInfo(filevers=(0,1,1,0),prodvers=(0,1,1,0),mask=0x3f,flags=0x0,OS=0x40004,fileType=0x1,subtype=0x0,date=(0,0)),
+      ffi=FixedFileInfo(filevers=(0,1,2,0),prodvers=(0,1,2,0),mask=0x3f,flags=0x0,OS=0x40004,fileType=0x1,subtype=0x0,date=(0,0)),
       kids=[StringFileInfo([StringTable('040904B0',[
         StringStruct('CompanyName','Eye Guard contributors'),
         StringStruct('FileDescription','Eye Guard - local-first screen break reminders'),
-        StringStruct('FileVersion','0.1.1'),StringStruct('ProductName','Eye Guard'),
-        StringStruct('ProductVersion','0.1.1'),StringStruct('OriginalFilename','EyeGuard.exe'),
+        StringStruct('FileVersion','0.1.2'),StringStruct('ProductName','Eye Guard'),
+        StringStruct('ProductVersion','0.1.2'),StringStruct('OriginalFilename','EyeGuard.exe'),
         StringStruct('LegalCopyright','Copyright 2026 Eye Guard contributors')])]),
         VarFileInfo([VarStruct('Translation',[1033,1200])])])
 ''', encoding='utf-8')

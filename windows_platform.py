@@ -1,5 +1,6 @@
 """Small Windows API adapter; no UI hooks or external service access."""
 import ctypes
+import hashlib
 from ctypes import wintypes as wt
 from common import APP_HOME, TITLE
 

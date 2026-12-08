@@ -594,7 +594,7 @@ class EyeGuard(QMainWindow):
         dialog.setMinimumSize(620, 440)
         layout = QVBoxLayout(dialog)
         layout.setContentsMargins(24, 24, 24, 24)
-        layout.addWidget(text('Eye Guard 0.1.1', 'title'))
+        layout.addWidget(text('Eye Guard 0.1.2', 'title'))
         layout.addWidget(text('本地护眼提醒 · 源码采用 MIT 许可证', 'subtitle'))
         root = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
         candidates = [root/'licenses'/'THIRD_PARTY_NOTICES.md', root/'THIRD_PARTY_NOTICES.md']
