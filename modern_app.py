@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -108,6 +109,7 @@ class EyeGuard(QMainWindow):
         note = text('记录仅保存在本机', 'subtitle')
         note.setContentsMargins(12, 0, 0, 15)
         nav.addWidget(note)
+        nav.addWidget(button('关于与许可证', self.show_about))
         nav.addWidget(button('收起到托盘', self.minimize_to_tray))
         root.addWidget(side)
         self.pages = QStackedWidget()
@@ -585,6 +587,31 @@ class EyeGuard(QMainWindow):
     def open_report(self):
         self.flush()
         webbrowser.open(generate(APP_HOME).as_uri())
+
+    def show_about(self):
+        dialog = QDialog(self)
+        dialog.setWindowTitle('关于 Eye Guard')
+        dialog.setMinimumSize(620, 440)
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.addWidget(text('Eye Guard 0.1.1', 'title'))
+        layout.addWidget(text('本地护眼提醒 · 源码采用 MIT 许可证', 'subtitle'))
+        root = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
+        candidates = [root/'licenses'/'THIRD_PARTY_NOTICES.md', root/'THIRD_PARTY_NOTICES.md']
+        content = next((path.read_text(encoding='utf-8') for path in candidates if path.exists()), 'Third-party notices are available with the source distribution.')
+        viewer = QPlainTextEdit(content)
+        viewer.setReadOnly(True)
+        layout.addWidget(viewer, 1)
+        row = QHBoxLayout()
+        row.addWidget(button('源码与构建说明', lambda: webbrowser.open('https://github.com/neostrive23/eye-guard')))
+        license_dir = root/'licenses'
+        if license_dir.is_dir():
+            row.addWidget(button('查看许可证文件', lambda: os.startfile(str(license_dir))))
+        row.addStretch()
+        row.addWidget(button('关闭', dialog.accept, True))
+        layout.addLayout(row)
+        center_window(dialog)
+        dialog.exec()
 
     def quit_monitor(self):
         if self.quitting:

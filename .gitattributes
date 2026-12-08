@@ -1,0 +1,2 @@
+# Preserve upstream license texts without treating their whitespace as code errors.
+licenses/*.txt -whitespace

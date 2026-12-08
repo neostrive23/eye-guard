@@ -16,7 +16,18 @@ Windows 本地护眼提醒工具：Fluent 风格浅色界面、居中离屏提�
 
 ## 安装和启动
 
-支持 **Windows 10 / 11，64 位**。推荐使用 64 位 Python **3.11 或 3.13**。
+支持 **Windows 10 / 11，64 位**。
+
+### 免安装 EXE（普通用户推荐）
+
+在 [Releases](https://github.com/neostrive23/eye-guard/releases/latest) 下载 **`EyeGuard.exe`**，双击即可运行，**不需要安装 Python 或依赖**。
+也提供附带许可证和说明的 Windows ZIP 包，解压后双击其中的 `EyeGuard.exe`。
+
+首次启动需要几秒钟解压内置运行库。程序未进行商业代码签名，Windows 可能显示未知发布者提示。
+
+### 从源码运行
+
+开发者可使用 64 位 Python **3.11 或 3.13**：
 
 1. 安装 [Python for Windows](https://www.python.org/downloads/windows/)。
 2. 下载本仓库 ZIP 并解压到普通可写目录。
@@ -74,6 +85,19 @@ Windows 可能把托盘图标放入“∧”隐藏区域，可由用户将其拖
 
 测试使用独立临时数据；`--smoke-test` 不会实际锁屏。
 CI 在 Windows 的 Python 3.11 和 3.13 上运行。
+
+### 构建免安装版本
+
+在 Windows 上使用公开源码和公开依赖即可重新构建：
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe tools/build_windows.py
+```
+
+输出为 `dist/EyeGuard.exe`。构建脚本只收集 Python 模块和许可证，不收集用户数据目录。
+可以使用接口兼容、经过修改的 Qt/PySide6 依赖重新运行该构建流程；本项目不限制为调试库修改而进行的逆向工程。
+依赖来源与许可证见 `licenses/SOURCES.md` 和程序左下角“关于与许可证”。
 
 代码结构：`engine.py` 负责计时状态机，`reminders.py` 负责任务和语句，
 `modern_app.py` / `modern_widgets.py` / `modern_style.py` 提供界面，
